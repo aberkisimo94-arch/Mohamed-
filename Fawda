@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>💍</title>
+
+<style>
+body {
+  text-align: center;
+  font-family: Arial;
+  background: #fff0f5;
+  overflow: hidden;
+}
+
+h1 {
+  margin-top: 100px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background: #ff4da6;
+  color: white;
+  transform: scale(1);
+}
+
+#noBtn {
+  background: #555;
+  color: white;
+  position: absolute;
+  transform: scale(1);
+}
+
+#finalMessage {
+  display: none;
+  font-size: 26px;
+  margin-top: 20px;
+}
+
+#countdown {
+  font-size: 40px;
+  margin-top: 20px;
+  display: none;
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 3s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-600px); opacity: 0; }
+}
+</style>
+
+</head>
+
+<body>
+
+<h1 id="startMsg">تزوجي بيا 💍</h1>
+
+<button id="yesBtn" onclick="yesClick()">نعم 💕</button>
+<button id="noBtn" onmouseover="moveNo()" onclick="noClick()">لا ❌</button>
+
+<div id="countdown"></div>
+<div id="finalMessage"></div>
+
+<script>
+let noCount = 0;
+let yesScale = 1;
+let noScale = 1;
+
+function moveNo() {
+  let x = Math.random() * (window.innerWidth - 100);
+  let y = Math.random() * (window.innerHeight - 100);
+
+  let btn = document.getElementById("noBtn");
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+function noClick() {
+  noCount++;
+
+  // "لا" كتصغار
+  noScale -= 0.1;
+  document.getElementById("noBtn").style.transform = "scale(" + noScale + ")";
+
+  // "نعم" كتكبر
+  yesScale += 0.2;
+  document.getElementById("yesBtn").style.transform = "scale(" + yesScale + ")";
+
+  if (noCount >= 5) {
+    document.getElementById("startMsg").innerText =
+      "مال مك القزيبونة على هد لخصايل 💦";
+  } else {
+    document.getElementById("startMsg").innerText =
+      "😏 حاولي تضغطي على نعم!";
+  }
+}
+
+function yesClick() {
+  document.getElementById("yesBtn").style.display = "none";
+  document.getElementById("noBtn").style.display = "none";
+
+  let countdown = document.getElementById("countdown");
+  countdown.style.display = "block";
+
+  let count = 3;
+
+  let interval = setInterval(() => {
+    countdown.innerText = count;
+    count--;
+
+    if (count < 0) {
+      clearInterval(interval);
+      countdown.style.display = "none";
+      showFinal();
+    }
+  }, 1000);
+}
+
+function showFinal() {
+  document.getElementById("startMsg").style.display = "none";
+
+  let msg = document.getElementById("finalMessage");
+  msg.style.display = "block";
+  msg.innerText =
+    "مكرهتش ولكن تسلفي ليا باش نجي نخطبك و تاندير ونعطيك الحب ❤️";
+
+  for (let i = 0; i < 50; i++) {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.className = "heart";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = "100%";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 3000);
+  }
+
+  let audio = new Audio("https://www.fesliyanstudios.com/play-mp3/4386");
+  audio.play();
+}
+</script>
+
+</body>
+</html>
